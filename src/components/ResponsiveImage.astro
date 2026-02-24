@@ -1,0 +1,71 @@
+---
+import { getMediaAsset, type ResolvedMediaAsset } from '../utils/media';
+
+interface Props {
+  assetId?: string;
+  asset?: ResolvedMediaAsset;
+  alt?: string;
+  class?: string;
+  imgClass?: string;
+  fallbackClass?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'sync' | 'async' | 'auto';
+}
+
+const {
+  assetId,
+  asset,
+  alt,
+  class: wrapperClass = '',
+  imgClass = 'h-full w-full object-cover',
+  fallbackClass = '',
+  sizes = '100vw',
+  width,
+  height,
+  loading = 'lazy',
+  decoding = 'async'
+} = Astro.props as Props;
+
+const resolvedAsset = asset ?? (assetId ? getMediaAsset(assetId) : null);
+const finalAlt = alt ?? resolvedAsset?.alt ?? '';
+const fallbackAlt = finalAlt
+  ? `${finalAlt}. Image unavailable.`
+  : 'Image unavailable';
+---
+
+{
+  resolvedAsset ? (
+    <div class={`relative overflow-hidden bg-brand-100 ${wrapperClass}`}>
+      <div
+        class={`absolute inset-0 hidden place-items-center bg-brand-100 p-4 text-center text-sm font-medium text-brand-700 ${fallbackClass}`}
+        role="img"
+        aria-label={fallbackAlt}
+        data-media-fallback
+      >
+        Image coming soon
+      </div>
+      <picture>
+        {resolvedAsset.webpPath && (
+          <source srcset={resolvedAsset.webpPath} sizes={sizes} type="image/webp" />
+        )}
+        <img
+          src={resolvedAsset.path}
+          alt={finalAlt}
+          loading={loading}
+          decoding={decoding}
+          width={width}
+          height={height}
+          class={`relative z-10 block ${imgClass}`}
+          onerror="this.style.display='none';const fallback=this.parentElement?.previousElementSibling;if(fallback){fallback.classList.remove('hidden');fallback.classList.add('grid');}"
+        />
+      </picture>
+    </div>
+  ) : (
+    <div class={`grid place-items-center bg-brand-100 p-4 text-center text-sm text-brand-700 ${wrapperClass}`}>
+      Image unavailable
+    </div>
+  )
+}

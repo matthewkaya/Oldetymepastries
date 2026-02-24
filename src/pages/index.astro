@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { businessHours, siteInfo } from '../data/site';
+import { getPageHeaderAssetId } from '../utils/media';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+
+const featuredItems = [
+  { name: 'Butter Croissant', description: 'Flaky layers with cultured butter.', price: '$4.50' },
+  { name: 'Morning Danish', description: 'Fruit-filled pastry with citrus glaze.', price: '$5.25' },
+  { name: 'Savory Quiche Slice', description: 'Rotating seasonal fillings.', price: '$8.25' },
+  { name: 'Signature Eclair', description: 'Vanilla bean cream and chocolate top.', price: '$6.00' },
+  { name: 'Artisan Bread Loaf', description: 'Naturally leavened, baked daily.', price: '$7.50' },
+  { name: 'House Blend Coffee', description: 'Roasted blend served all day.', price: '$3.25' }
+];
+
+const testimonials = [
+  {
+    quote: 'The pastry quality is consistent every single visit, and the team is always welcoming.',
+    name: 'Neighborhood Customer'
+  },
+  {
+    quote: 'Our event dessert table looked beautiful and tasted even better. Delivery was perfectly on time.',
+    name: 'Local Event Planner'
+  },
+  {
+    quote: 'The custom cake process was simple and organized from consultation to pickup.',
+    name: 'Birthday Client'
+  }
+];
+
+const heroAssetId = getPageHeaderAssetId('home') ?? 'hero';
+---
+
+<BaseLayout
+  title="Home"
+  description="Discover fresh pastries, custom cakes, and catering from Olde Tyme Pastries in a modern, accessible, mobile-first experience."
+  ogImageAssetId={heroAssetId}
+>
+  <section class="grid gap-7 rounded-3xl border border-brand-200/80 bg-white/90 p-6 shadow-card sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+    <div>
+      <p class="section-label">Fresh Every Morning</p>
+      <h1 class="text-4xl font-semibold leading-tight text-brand-900 sm:text-5xl">
+        Classic bakery favorites, modern online convenience.
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-stone-700">
+        Placeholder copy: describe your signature pastries, custom cakes, and quick pickup service here.
+        This homepage is structured for fast browsing and mobile conversion.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/order" class="btn-primary">Start an Order</a>
+        <a href="/menu" class="btn-secondary">Browse Menu</a>
+      </div>
+    </div>
+
+    <ResponsiveImage
+      assetId={heroAssetId}
+      class="h-full min-h-[19rem] rounded-2xl"
+      imgClass="h-full w-full object-cover"
+      loading="eager"
+      width={1200}
+      height={900}
+      sizes="(max-width: 1024px) 100vw, 42vw"
+    />
+  </section>
+
+  <section class="mt-10" aria-labelledby="featured-items-title">
+    <h2 id="featured-items-title" class="text-3xl font-semibold text-brand-900">Featured Today</h2>
+    <p class="mt-2 text-sm text-stone-700">
+      Placeholder menu highlights. Replace with your real rotating specials.
+    </p>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        featuredItems.map((item) => (
+          <article class="card-surface p-4">
+            <h3 class="text-xl font-semibold text-brand-900">{item.name}</h3>
+            <p class="mt-2 text-sm text-stone-700">{item.description}</p>
+            <p class="mt-3 text-sm font-semibold text-brand-700">{item.price}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-10 grid gap-6 rounded-3xl border border-brand-200/80 bg-white/90 p-5 shadow-card sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center" aria-labelledby="cakes-teaser-title">
+    <ResponsiveImage
+      assetId="cakes"
+      class="h-full min-h-[15rem] rounded-2xl"
+      imgClass="h-full w-full object-cover"
+      loading="lazy"
+      width={1100}
+      height={900}
+      sizes="(max-width: 1024px) 100vw, 38vw"
+    />
+    <div>
+      <h2 id="cakes-teaser-title" class="text-3xl font-semibold text-brand-900">Custom Cakes Made to Order</h2>
+      <p class="mt-3 text-base leading-relaxed text-stone-700">
+        Placeholder copy: feature wedding, birthday, and celebration cakes with your preferred lead times
+        and decoration styles.
+      </p>
+      <a href="/custom-cakes" class="btn-primary mt-6">Request a Custom Cake</a>
+    </div>
+  </section>
+
+  <section class="mt-10" aria-labelledby="testimonials-title">
+    <h2 id="testimonials-title" class="text-3xl font-semibold text-brand-900">What Customers Say</h2>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      {
+        testimonials.map((item) => (
+          <blockquote class="card-surface p-5">
+            <p class="text-sm leading-relaxed text-stone-700">"{item.quote}"</p>
+            <footer class="mt-4 text-sm font-semibold text-brand-700">{item.name}</footer>
+          </blockquote>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-10 grid gap-6 rounded-3xl border border-brand-200/80 bg-white/90 p-5 shadow-card sm:p-8 lg:grid-cols-[1fr_auto]" aria-labelledby="location-title">
+    <div>
+      <h2 id="location-title" class="text-3xl font-semibold text-brand-900">Location & Hours</h2>
+      <p class="mt-3 text-stone-700">
+        {siteInfo.address.street}, {siteInfo.address.city}, {siteInfo.address.region}{' '}
+        {siteInfo.address.postalCode}
+      </p>
+      <p class="mt-2 text-stone-700">
+        <a class="underline decoration-brand-500 underline-offset-4" href={siteInfo.phoneHref}>
+          {siteInfo.phoneDisplay}
+        </a>
+        {' | '}
+        <a class="underline decoration-brand-500 underline-offset-4" href={`mailto:${siteInfo.email}`}>
+          {siteInfo.email}
+        </a>
+      </p>
+      <ul class="mt-5 grid gap-1 text-sm text-stone-700">
+        {
+          businessHours.map((item) => (
+            <li>
+              <span class="font-medium">{item.label}:</span> {item.value}
+            </li>
+          ))
+        }
+      </ul>
+      <a href={siteInfo.mapsLink} target="_blank" rel="noreferrer" class="btn-secondary mt-5">
+        Open Directions
+      </a>
+    </div>
+
+    <div class="card-surface h-fit p-5 text-sm text-stone-700">
+      <h3 class="text-lg font-semibold text-brand-900">Planning a Visit?</h3>
+      <p class="mt-2">Placeholder copy: mention parking, pickup flow, and peak-time recommendations.</p>
+      <a href="/contact" class="btn-primary mt-4">Contact the Team</a>
+    </div>
+  </section>
+
+  <section class="mt-10 rounded-3xl border border-brand-200/80 bg-brand-900 p-6 text-brand-50 shadow-card sm:p-8" aria-labelledby="home-cta-title">
+    <h2 id="home-cta-title" class="text-3xl font-semibold">Ready to Order?</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-brand-100">
+      Placeholder call-to-action text encouraging quick call-ins, online orders, and catering inquiries.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={siteInfo.phoneHref} class="btn-secondary">Call the Bakery</a>
+      <a href="/order" class="btn-primary">Order Now</a>
+      <a href="/catering" class="btn-secondary">View Catering</a>
+    </div>
+  </section>
+</BaseLayout>

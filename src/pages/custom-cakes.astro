@@ -1,0 +1,153 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPageHeaderAssetId } from '../utils/media';
+
+const pageHeaderAsset = getPageHeaderAssetId('custom-cakes') ?? 'cakes';
+
+const weddingOptions = [
+  'Tiered cakes with custom color palettes',
+  'Flavor pairings and tasting appointments',
+  'Buttercream, fondant, and textured finishes',
+  'Delivery and setup coordination (placeholder copy)'
+];
+
+const celebrationOptions = [
+  'Birthdays, anniversaries, and milestone events',
+  'Photo-worthy decorations with personalized toppers',
+  'Cupcake and dessert bar add-ons',
+  'Dietary preference accommodations (placeholder)'
+];
+---
+
+<BaseLayout
+  title="Custom Cakes"
+  description="Request a custom wedding or celebration cake with a Netlify-ready inquiry form and accessible validation."
+  ogImageAssetId={pageHeaderAsset}
+>
+  <PageHeader
+    title="Custom Cakes"
+    intro="Share your event details and we'll follow up with design ideas, timeline confirmation, and a pricing estimate."
+    assetId={pageHeaderAsset}
+  />
+
+  <section class="mt-10 grid gap-5 lg:grid-cols-2" aria-label="Custom cake services">
+    <article class="card-surface p-5 sm:p-6">
+      <h2 class="text-2xl font-semibold text-brand-900">Wedding Cakes</h2>
+      <ul class="mt-4 grid gap-2 text-sm text-stone-700">
+        {weddingOptions.map((item) => <li>- {item}</li>)}
+      </ul>
+    </article>
+
+    <article class="card-surface p-5 sm:p-6">
+      <h2 class="text-2xl font-semibold text-brand-900">Celebration Cakes</h2>
+      <ul class="mt-4 grid gap-2 text-sm text-stone-700">
+        {celebrationOptions.map((item) => <li>- {item}</li>)}
+      </ul>
+    </article>
+  </section>
+
+  <section class="mt-10 rounded-3xl border border-brand-200/80 bg-white/95 p-5 shadow-card sm:p-8" aria-labelledby="cake-form-title">
+    <h2 id="cake-form-title" class="text-3xl font-semibold text-brand-900">Custom Cake Inquiry Form</h2>
+    <p class="mt-3 text-sm text-stone-700">Fields marked with * are required.</p>
+
+    <form
+      name="custom-cake-inquiry"
+      method="POST"
+      action="/thank-you/"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      data-validate
+      novalidate
+      class="mt-6 grid gap-4"
+    >
+      <input type="hidden" name="form-name" value="custom-cake-inquiry" />
+      <p class="hidden">
+        <label>
+          Do not fill this out if you are human:
+          <input name="bot-field" />
+        </label>
+      </p>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="form-field">
+          <label for="cake-name">Full Name *</label>
+          <input id="cake-name" class="form-input" type="text" name="name" required autocomplete="name" aria-describedby="error-name" />
+          <p class="form-error" id="error-name" data-error-for="name" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="cake-email">Email Address *</label>
+          <input id="cake-email" class="form-input" type="email" name="email" required autocomplete="email" aria-describedby="error-email" />
+          <p class="form-error" id="error-email" data-error-for="email" hidden></p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="form-field">
+          <label for="cake-phone">Phone Number *</label>
+          <input
+            id="cake-phone"
+            class="form-input"
+            type="tel"
+            name="phone"
+            required
+            inputmode="tel"
+            autocomplete="tel"
+            pattern="^[0-9+()\-\s]{7,}$"
+            aria-describedby="error-phone"
+          />
+          <p class="form-error" id="error-phone" data-error-for="phone" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="event-date">Event Date *</label>
+          <input id="event-date" class="form-input" type="date" name="event_date" required aria-describedby="error-event_date" />
+          <p class="form-error" id="error-event_date" data-error-for="event_date" hidden></p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="form-field">
+          <label for="cake-type">Cake Type *</label>
+          <select id="cake-type" class="form-input" name="cake_type" required aria-describedby="error-cake_type">
+            <option value="">Select one</option>
+            <option>Wedding</option>
+            <option>Birthday</option>
+            <option>Anniversary</option>
+            <option>Corporate Event</option>
+            <option>Other Celebration</option>
+          </select>
+          <p class="form-error" id="error-cake_type" data-error-for="cake_type" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="servings">Estimated Servings *</label>
+          <input id="servings" class="form-input" type="number" name="servings" min="1" required aria-describedby="error-servings" />
+          <p class="form-error" id="error-servings" data-error-for="servings" hidden></p>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="design-notes">Design Notes *</label>
+        <textarea
+          id="design-notes"
+          class="form-input min-h-32"
+          name="design_notes"
+          required
+          aria-describedby="error-design_notes"
+          placeholder="Placeholder: share style references, colors, flavor ideas, and pickup/delivery preference."
+        ></textarea>
+        <p class="form-error" id="error-design_notes" data-error-for="design_notes" hidden></p>
+      </div>
+
+      <div class="form-field">
+        <label for="budget">Budget Range (optional)</label>
+        <input id="budget" class="form-input" type="text" name="budget" aria-describedby="error-budget" placeholder="Example: $200-$350" />
+        <p class="form-error" id="error-budget" data-error-for="budget" hidden></p>
+      </div>
+
+      <button type="submit" class="btn-primary w-fit">Submit Cake Inquiry</button>
+    </form>
+  </section>
+</BaseLayout>

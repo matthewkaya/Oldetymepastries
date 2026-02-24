@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPageHeaderAssetId } from '../utils/media';
+
+const pageHeaderAsset = getPageHeaderAssetId('home') ?? 'hero';
+---
+
+<BaseLayout
+  title="Thank You"
+  description="Your form submission was received successfully."
+  ogImageAssetId={pageHeaderAsset}
+>
+  <section class="card-surface mx-auto max-w-2xl p-6 text-center sm:p-8">
+    <h1 class="text-4xl font-semibold text-brand-900">Thank You</h1>
+    <p class="mt-4 text-sm leading-relaxed text-stone-700">
+      Your submission has been received. A team member will follow up shortly.
+    </p>
+    <a href="/" class="btn-primary mt-6">Return Home</a>
+  </section>
+</BaseLayout>

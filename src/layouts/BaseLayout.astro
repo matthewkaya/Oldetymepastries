@@ -1,0 +1,321 @@
+---
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import {
+  businessHours,
+  navigationLinks,
+  openingHoursSchema,
+  siteInfo
+} from '../data/site';
+import { getMediaAsset, getPageHeaderAssetId } from '../utils/media';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImageAssetId?: string;
+}
+
+const { title, description, ogImageAssetId } = Astro.props as Props;
+
+const normalizePath = (value: string): string =>
+  value.length > 1 && value.endsWith('/') ? value.slice(0, -1) : value;
+
+const currentPath = normalizePath(Astro.url.pathname);
+const pageKey = currentPath === '/' ? 'home' : currentPath.slice(1);
+
+const siteOrigin = (Astro.site?.toString() ?? siteInfo.website).replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const titleTag = `${title} | ${siteInfo.name}`;
+const defaultOgAssetId = getPageHeaderAssetId(pageKey) ?? 'hero';
+const ogAsset = getMediaAsset(ogImageAssetId ?? defaultOgAssetId);
+const logoAsset = getMediaAsset('logo');
+
+const isActiveLink = (href: string): boolean => normalizePath(href) === currentPath;
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  '@id': `${siteOrigin}/#localbusiness`,
+  name: siteInfo.name,
+  legalName: siteInfo.legalName,
+  description: siteInfo.description,
+  image: [`${siteOrigin}${ogAsset.path}`],
+  telephone: siteInfo.phoneHref.replace('tel:', ''),
+  email: siteInfo.email,
+  url: siteOrigin,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteInfo.address.street,
+    addressLocality: siteInfo.address.city,
+    addressRegion: siteInfo.address.region,
+    postalCode: siteInfo.address.postalCode,
+    addressCountry: siteInfo.address.country
+  },
+  openingHoursSpecification: openingHoursSchema.map((item) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: item.dayOfWeek,
+    opens: item.opens,
+    closes: item.closes
+  }))
+};
+
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titleTag}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteInfo.name} />
+    <meta property="og:title" content={titleTag} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteOrigin}${ogAsset.path}`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titleTag} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteOrigin}${ogAsset.path}`} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  </head>
+  <body class="page-with-mobile-cta">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="sticky top-0 z-30 border-b border-brand-200/80 bg-[#fffaf1]/95 py-3 backdrop-blur">
+      <div class="container-shell flex items-center justify-between gap-3">
+        <a href="/" class="flex items-center gap-3 rounded-lg">
+          <ResponsiveImage
+            asset={logoAsset}
+            class="h-12 w-12 rounded-full border border-brand-300/80 bg-white"
+            imgClass="h-full w-full object-contain p-1"
+            loading="eager"
+            width={120}
+            height={120}
+            sizes="48px"
+          />
+          <div>
+            <span class="block text-sm font-semibold uppercase tracking-[0.15em] text-brand-700">
+              Olde Tyme
+            </span>
+            <span class="block text-lg font-semibold text-brand-900">Pastries</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-2">
+          <ul class="hidden items-center gap-1 md:flex">
+            {
+              navigationLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class={`nav-link ${isActiveLink(link.href) ? 'is-active' : ''}`}
+                    aria-current={isActiveLink(link.href) ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+
+          <details class="md:hidden">
+            <summary class="rounded-full border border-brand-300 bg-white px-3 py-2 text-sm font-semibold text-brand-900">
+              Menu
+            </summary>
+            <div class="absolute right-3 mt-3 w-64 rounded-xl border border-brand-200 bg-white p-3 shadow-card">
+              <ul class="grid gap-1">
+                {
+                  navigationLinks.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class={`block rounded-md px-3 py-2 text-sm ${
+                          isActiveLink(link.href)
+                            ? 'bg-brand-100 font-semibold text-brand-900'
+                            : 'text-brand-800 hover:bg-brand-50'
+                        }`}
+                        aria-current={isActiveLink(link.href) ? 'page' : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container-shell py-8 md:py-10">
+      <slot />
+    </main>
+
+    <footer class="border-t border-brand-200 bg-[#fff8ec] pb-28 pt-10 md:pb-12">
+      <div class="container-shell grid gap-8 md:grid-cols-[1fr_auto_auto]">
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact" class="text-xl font-semibold text-brand-900">Visit Olde Tyme Pastries</h2>
+          <p class="mt-3 text-sm text-stone-700">
+            {siteInfo.address.street}, {siteInfo.address.city}, {siteInfo.address.region}{' '}
+            {siteInfo.address.postalCode}
+          </p>
+          <p class="mt-2 text-sm text-stone-700">
+            <a class="underline decoration-brand-500 underline-offset-4" href={siteInfo.phoneHref}>
+              {siteInfo.phoneDisplay}
+            </a>
+            {' | '}
+            <a
+              class="underline decoration-brand-500 underline-offset-4"
+              href={`mailto:${siteInfo.email}`}
+            >
+              {siteInfo.email}
+            </a>
+          </p>
+          <p class="mt-3 text-sm text-stone-700">
+            <a class="underline decoration-brand-500 underline-offset-4" href={siteInfo.mapsLink} target="_blank" rel="noreferrer">
+              Get directions
+            </a>
+          </p>
+        </section>
+
+        <section aria-labelledby="footer-hours">
+          <h2 id="footer-hours" class="text-lg font-semibold text-brand-900">Hours</h2>
+          <ul class="mt-3 grid gap-1 text-sm text-stone-700">
+            {
+              businessHours.map((item) => (
+                <li>
+                  <span class="font-medium">{item.label}:</span> {item.value}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-links">
+          <h2 id="footer-links" class="text-lg font-semibold text-brand-900">More</h2>
+          <ul class="mt-3 grid gap-1 text-sm text-stone-700">
+            <li>
+              <a class="underline decoration-brand-500 underline-offset-4" href="/privacy">
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a class="underline decoration-brand-500 underline-offset-4" href="/order">
+                Place an Order
+              </a>
+            </li>
+            <li>
+              <a class="underline decoration-brand-500 underline-offset-4" href="/custom-cakes">
+                Custom Cake Inquiry
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <p class="container-shell mt-8 text-xs text-stone-600">
+        (c) {currentYear} {siteInfo.legalName}. All rights reserved.
+      </p>
+    </footer>
+
+    <div class="mobile-cta-bar md:hidden" aria-label="Quick actions">
+      <div class="container-shell grid grid-cols-3 gap-2 py-3">
+        <a href={siteInfo.phoneHref} class="btn-primary text-sm">Call</a>
+        <a href={siteInfo.mapsLink} target="_blank" rel="noreferrer" class="btn-secondary text-sm">
+          Directions
+        </a>
+        <a href="/order" class="btn-primary text-sm">Order</a>
+      </div>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const forms = document.querySelectorAll('form[data-validate]');
+        if (!forms.length) return;
+
+        forms.forEach((form) => {
+          const fields = form.querySelectorAll('input, select, textarea');
+
+          const toggleError = (field, message) => {
+            if (!field.name) return;
+            const errorEl = form.querySelector(`[data-error-for="${field.name}"]`);
+            if (!(errorEl instanceof HTMLElement)) return;
+
+            if (message) {
+              errorEl.textContent = message;
+              errorEl.hidden = false;
+              field.setAttribute('aria-invalid', 'true');
+            } else {
+              errorEl.textContent = '';
+              errorEl.hidden = true;
+              field.removeAttribute('aria-invalid');
+            }
+          };
+
+          const validateField = (field) => {
+            const input = field;
+            if (!(input instanceof HTMLInputElement || input instanceof HTMLSelectElement || input instanceof HTMLTextAreaElement)) {
+              return true;
+            }
+
+            if (input.type === 'hidden' || input.name === 'bot-field') {
+              return true;
+            }
+
+            if (input.checkValidity()) {
+              toggleError(input, '');
+              return true;
+            }
+
+            toggleError(input, input.validationMessage || 'Please check this field.');
+            return false;
+          };
+
+          fields.forEach((field) => {
+            if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) {
+              return;
+            }
+
+            field.addEventListener('blur', () => {
+              validateField(field);
+            });
+
+            field.addEventListener('input', () => {
+              if (field.checkValidity()) {
+                toggleError(field, '');
+              }
+            });
+          });
+
+          form.addEventListener('submit', (event) => {
+            let firstInvalid = null;
+            let hasInvalid = false;
+
+            fields.forEach((field) => {
+              const isValid = validateField(field);
+              if (!isValid && !firstInvalid) {
+                firstInvalid = field;
+                hasInvalid = true;
+              }
+            });
+
+            if (hasInvalid) {
+              event.preventDefault();
+              if (firstInvalid instanceof HTMLElement) {
+                firstInvalid.focus();
+              }
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

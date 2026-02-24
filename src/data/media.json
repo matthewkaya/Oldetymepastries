@@ -1,0 +1,124 @@
+{
+  "assets": {
+    "logo": {
+      "path": "/media/logo.png",
+      "alt": "Olde Tyme Pastries logo",
+      "usage": ["site-header", "site-footer", "seo-default"]
+    },
+    "hero": {
+      "path": "/media/hero.jpg",
+      "alt": "Fresh pastries arranged in the bakery case",
+      "usage": ["home-hero", "home-og", "page-header-home"]
+    },
+    "about": {
+      "path": "/media/about.jpg",
+      "alt": "Bakers preparing pastries in the kitchen",
+      "usage": ["about-page", "story-section", "page-header-about"]
+    },
+    "deli": {
+      "path": "/media/deli.jpg",
+      "alt": "Prepared deli and baked goods ready for pickup",
+      "usage": ["menu-page", "contact-page", "page-header-menu"]
+    },
+    "coffee": {
+      "path": "/media/coffee.jpg",
+      "alt": "Fresh brewed coffee served with pastries",
+      "usage": ["menu-highlight", "order-page", "page-header-order"]
+    },
+    "cakes": {
+      "path": "/media/cakes.jpg",
+      "alt": "Decorated custom celebration cakes on display",
+      "usage": ["custom-cakes-page", "home-teaser", "page-header-custom-cakes"]
+    },
+    "catering": {
+      "path": "/media/catering.jpg",
+      "alt": "Catering platter featuring assorted pastries",
+      "usage": ["catering-page", "page-header-catering"]
+    }
+  },
+  "gallery": [
+    {
+      "id": "01",
+      "path": "/media/gallery/01.jpg",
+      "alt": "Assorted croissants arranged on a serving tray",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "02",
+      "path": "/media/gallery/02.jpg",
+      "alt": "Fruit tarts lined up in the pastry case",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "03",
+      "path": "/media/gallery/03.jpg",
+      "alt": "Fresh loaves and rolls displayed on wooden shelves",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "04",
+      "path": "/media/gallery/04.jpg",
+      "alt": "Layered cake with buttercream detail",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "05",
+      "path": "/media/gallery/05.jpg",
+      "alt": "Decorated cupcakes arranged for a celebration",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "06",
+      "path": "/media/gallery/06.jpg",
+      "alt": "Pastry chef glazing danishes in the bakery",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "07",
+      "path": "/media/gallery/07.jpg",
+      "alt": "Savory quiches prepared for catering",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "08",
+      "path": "/media/gallery/08.jpg",
+      "alt": "Wedding dessert table with assorted pastries",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "09",
+      "path": "/media/gallery/09.jpg",
+      "alt": "Seasonal pies cooling on bakery racks",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "10",
+      "path": "/media/gallery/10.jpg",
+      "alt": "Barista pouring coffee next to pastry display",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "11",
+      "path": "/media/gallery/11.jpg",
+      "alt": "Birthday cake with piped floral accents",
+      "usage": ["gallery-grid"]
+    },
+    {
+      "id": "12",
+      "path": "/media/gallery/12.jpg",
+      "alt": "Bakery storefront counter with packaged treats",
+      "usage": ["gallery-grid"]
+    }
+  ],
+  "pageHeaders": {
+    "home": "hero",
+    "menu": "deli",
+    "custom-cakes": "cakes",
+    "catering": "catering",
+    "gallery": "coffee",
+    "about": "about",
+    "contact": "deli",
+    "order": "coffee",
+    "privacy": "about"
+  }
+}

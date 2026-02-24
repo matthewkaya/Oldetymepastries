@@ -1,0 +1,108 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { businessHours, siteInfo } from '../data/site';
+import { getPageHeaderAssetId } from '../utils/media';
+
+const pageHeaderAsset = getPageHeaderAssetId('contact') ?? 'deli';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Olde Tyme Pastries using an accessible Netlify form, phone, email, or map directions."
+  ogImageAssetId={pageHeaderAsset}
+>
+  <PageHeader
+    title="Contact"
+    intro="For questions about products, pickup windows, and catering timing, use the form below or reach us directly."
+    assetId={pageHeaderAsset}
+  />
+
+  <section class="mt-10 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]" aria-labelledby="contact-details-title">
+    <article class="card-surface p-5 sm:p-6">
+      <h2 id="contact-details-title" class="text-3xl font-semibold text-brand-900">Direct Contact</h2>
+      <p class="mt-4 text-sm text-stone-700">
+        <span class="font-semibold">Phone:</span>{' '}
+        <a class="underline decoration-brand-500 underline-offset-4" href={siteInfo.phoneHref}>
+          {siteInfo.phoneDisplay}
+        </a>
+      </p>
+      <p class="mt-2 text-sm text-stone-700">
+        <span class="font-semibold">Email:</span>{' '}
+        <a class="underline decoration-brand-500 underline-offset-4" href={`mailto:${siteInfo.email}`}>
+          {siteInfo.email}
+        </a>
+      </p>
+      <p class="mt-2 text-sm text-stone-700">
+        <span class="font-semibold">Address:</span> {siteInfo.address.street}, {siteInfo.address.city},{' '}
+        {siteInfo.address.region} {siteInfo.address.postalCode}
+      </p>
+      <p class="mt-3 text-sm text-stone-700">
+        <a class="underline decoration-brand-500 underline-offset-4" href={siteInfo.mapsLink} target="_blank" rel="noreferrer">
+          Open in Maps
+        </a>
+      </p>
+
+      <h3 class="mt-6 text-xl font-semibold text-brand-900">Hours</h3>
+      <ul class="mt-2 grid gap-1 text-sm text-stone-700">
+        {
+          businessHours.map((item) => (
+            <li>
+              <span class="font-medium">{item.label}:</span> {item.value}
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+
+    <section class="card-surface p-5 sm:p-6" aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title" class="text-3xl font-semibold text-brand-900">Send a Message</h2>
+      <p class="mt-3 text-sm text-stone-700">Fields marked with * are required.</p>
+
+      <form
+        name="contact"
+        method="POST"
+        action="/thank-you/"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        data-validate
+        novalidate
+        class="mt-6 grid gap-4"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden">
+          <label>
+            Do not fill this out if you are human:
+            <input name="bot-field" />
+          </label>
+        </p>
+
+        <div class="form-field">
+          <label for="contact-name">Full Name *</label>
+          <input id="contact-name" class="form-input" type="text" name="name" required autocomplete="name" aria-describedby="error-contact-name" />
+          <p class="form-error" id="error-contact-name" data-error-for="name" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email">Email Address *</label>
+          <input id="contact-email" class="form-input" type="email" name="email" required autocomplete="email" aria-describedby="error-contact-email" />
+          <p class="form-error" id="error-contact-email" data-error-for="email" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-subject">Subject *</label>
+          <input id="contact-subject" class="form-input" type="text" name="subject" required aria-describedby="error-contact-subject" />
+          <p class="form-error" id="error-contact-subject" data-error-for="subject" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Message *</label>
+          <textarea id="contact-message" class="form-input min-h-32" name="message" required aria-describedby="error-contact-message"></textarea>
+          <p class="form-error" id="error-contact-message" data-error-for="message" hidden></p>
+        </div>
+
+        <button type="submit" class="btn-primary w-fit">Send Message</button>
+      </form>
+    </section>
+  </section>
+</BaseLayout>

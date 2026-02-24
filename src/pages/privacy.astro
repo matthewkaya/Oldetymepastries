@@ -1,0 +1,37 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPageHeaderAssetId } from '../utils/media';
+
+const pageHeaderAsset = getPageHeaderAssetId('privacy') ?? 'about';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Read placeholder privacy policy language for the Olde Tyme Pastries website and Netlify forms."
+  ogImageAssetId={pageHeaderAsset}
+>
+  <PageHeader
+    title="Privacy Policy"
+    intro="Replace this placeholder policy with your legal-approved text covering data collection, retention, and contact methods."
+    assetId={pageHeaderAsset}
+  />
+
+  <section class="mt-10 card-surface p-5 sm:p-6" aria-labelledby="privacy-summary-title">
+    <h2 id="privacy-summary-title" class="text-3xl font-semibold text-brand-900">Summary</h2>
+    <p class="mt-4 text-sm leading-relaxed text-stone-700">
+      Placeholder text: explain what information is collected through forms, how it is used for order fulfillment,
+      and how customers can request updates or deletion.
+    </p>
+
+    <h3 class="mt-6 text-2xl font-semibold text-brand-900">Form Data</h3>
+    <p class="mt-3 text-sm leading-relaxed text-stone-700">
+      Placeholder text: contact and custom cake inquiry forms are processed by Netlify Forms and sent to authorized staff for response.
+    </p>
+
+    <h3 class="mt-6 text-2xl font-semibold text-brand-900">Contact</h3>
+    <p class="mt-3 text-sm leading-relaxed text-stone-700">
+      Placeholder text: provide a dedicated privacy email and mailing address for compliance requests.
+    </p>
+  </section>
+</BaseLayout>

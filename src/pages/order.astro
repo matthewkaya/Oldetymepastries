@@ -1,0 +1,65 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteInfo } from '../data/site';
+import { getPageHeaderAssetId } from '../utils/media';
+
+const pageHeaderAsset = getPageHeaderAssetId('order') ?? 'coffee';
+---
+
+<BaseLayout
+  title="Order"
+  description="Review clear ordering steps and quick actions for calling, directions, and external online ordering."
+  ogImageAssetId={pageHeaderAsset}
+>
+  <PageHeader
+    title="Order"
+    intro="Use this page for a simple, conversion-focused ordering flow that supports call-in and external ordering options."
+    assetId={pageHeaderAsset}
+  />
+
+  <section class="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]" aria-labelledby="order-steps-title">
+    <article class="card-surface p-5 sm:p-6">
+      <h2 id="order-steps-title" class="text-3xl font-semibold text-brand-900">How to Place an Order</h2>
+      <ol class="mt-4 grid gap-3 text-sm leading-relaxed text-stone-700">
+        <li><span class="font-semibold text-brand-700">1.</span> Browse menu highlights and decide on pickup date/time.</li>
+        <li><span class="font-semibold text-brand-700">2.</span> Call the bakery for same-day items or use the online order link below.</li>
+        <li><span class="font-semibold text-brand-700">3.</span> For custom cakes and catering, submit inquiry forms for confirmation.</li>
+        <li><span class="font-semibold text-brand-700">4.</span> Bring your order confirmation for quick pickup.</li>
+      </ol>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={siteInfo.phoneHref} class="btn-primary">Call to Order</a>
+        <a href={siteInfo.orderLink} class="btn-secondary" target="_blank" rel="noreferrer">
+          External Ordering Link
+        </a>
+      </div>
+    </article>
+
+    <aside class="card-surface p-5 sm:p-6">
+      <h2 class="text-2xl font-semibold text-brand-900">Quick Links</h2>
+      <ul class="mt-4 grid gap-2 text-sm text-stone-700">
+        <li>
+          <a class="underline decoration-brand-500 underline-offset-4" href="/menu">
+            View Menu
+          </a>
+        </li>
+        <li>
+          <a class="underline decoration-brand-500 underline-offset-4" href="/custom-cakes">
+            Custom Cake Inquiry
+          </a>
+        </li>
+        <li>
+          <a class="underline decoration-brand-500 underline-offset-4" href="/catering">
+            Catering Services
+          </a>
+        </li>
+        <li>
+          <a class="underline decoration-brand-500 underline-offset-4" href={siteInfo.mapsLink} target="_blank" rel="noreferrer">
+            Directions
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </section>
+</BaseLayout>

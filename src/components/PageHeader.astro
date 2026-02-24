@@ -1,0 +1,28 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+
+interface Props {
+  title: string;
+  intro: string;
+  assetId: string;
+}
+
+const { title, intro, assetId } = Astro.props as Props;
+---
+
+<section class="grid gap-6 rounded-3xl border border-brand-200/80 bg-white/90 p-5 shadow-card sm:p-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+  <div>
+    <p class="section-label">Olde Tyme Pastries</p>
+    <h1 class="text-3xl font-semibold leading-tight text-brand-900 sm:text-4xl">{title}</h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-stone-700">{intro}</p>
+  </div>
+  <ResponsiveImage
+    assetId={assetId}
+    class="h-full min-h-[14rem] rounded-2xl"
+    imgClass="h-full w-full object-cover"
+    loading="eager"
+    width={960}
+    height={700}
+    sizes="(max-width: 1024px) 100vw, 40vw"
+  />
+</section>
